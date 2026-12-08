@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seungki Lee, Ph.D. · Plasmonic Nanomaterials & Chemical Space</title>
+<meta name="description" content="Seungki Lee, Ph.D. — nanobiomaterials scientist working on plasmonic nanoparticles, optical sensing, AI-guided chemical space exploration and drug delivery.">
+<meta property="og:title" content="Seungki Lee, Ph.D.">
+<meta property="og:description" content="Where plasmonic nanoparticles, light and chemical space meet.">
+<meta property="og:image" content="assets/img/odor-map.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1b22; --ink-2:#4a4955; --muted:#7a7985; --line:#e6e3ea; --bg:#ffffff; --bg-2:#faf8fb;
+  --rose:#c4507a; --rose-soft:#fbeef3; --teal:#3f8f94; --gold:#b48a3c; --night:#16141b;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--rose);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav .brand{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink);white-space:nowrap}
+nav ul{list-style:none;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li a{color:var(--ink-2);font-size:14px;font-weight:500;white-space:nowrap}
+nav li a:hover{color:var(--rose);text-decoration:none}
+
+/* hero */
+.hero{background:var(--night);color:#ecebf0;padding:88px 0 76px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.hero .eyebrow{color:#e08aa9}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.2vw,56px);line-height:1.12;color:#f1b9cc;margin:18px 0 18px;max-width:820px}
+.hero .role{color:#d9b56f;font-weight:600;font-size:18px}
+.hero .who{display:flex;gap:28px;align-items:center;margin-top:44px;padding-top:32px;border-top:1px solid #34313c;flex-wrap:wrap}
+.mono{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#c4507a,#3f8f94);display:grid;place-items:center;font-family:var(--serif);font-size:34px;color:#fff;flex:none}
+.who h2{font-size:24px;font-weight:600;color:#fff}
+.who p{color:#b7b5c0;font-size:15px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.links a{border:1px solid #4a4654;color:#ecebf0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+.links a:hover{border-color:#e08aa9;color:#f1b9cc;text-decoration:none}
+
+/* sections */
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg-2)}
+.sh{margin-bottom:36px}
+.sh h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.2;margin-top:8px}
+.sh p{color:var(--ink-2);max-width:760px;margin-top:12px}
+.lead{font-size:19px;color:var(--ink-2);max-width:820px}
+.lead b{color:var(--ink);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.stat{border-top:2px solid var(--rose);padding-top:12px}
+.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:500;color:var(--rose);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pillar{border-top:2px solid var(--rose);padding-top:18px}
+.pillar .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.pillar .ic img{width:44px;height:44px}
+.pillar .k{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--rose);text-transform:uppercase}
+.pillar h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:4px 0 8px}
+.pillar p{color:var(--ink-2);font-size:15px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:8px}
+.proj.flip .txt{order:2}
+.proj .tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.proj .tag span{color:var(--muted)}
+.proj h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.25;margin:8px 0 16px}
+.proj dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.proj dt{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--rose);text-transform:uppercase;padding-top:3px}
+.proj dd{color:var(--ink-2)}
+.proj .tools{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:var(--rose-soft);color:#8f3358;border-radius:999px;padding:3px 10px;font-weight:500}
+.chip.t{background:#e9f3f3;color:#2d6a6e}
+figure{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:zoom-in;transition:box-shadow .2s}
+figure:hover{box-shadow:0 8px 28px rgba(28,27,34,.08)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* industry steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.step b{display:block;font-size:12px;color:var(--rose);letter-spacing:.08em}
+.step strong{display:block;font-size:15px;margin:2px 0 4px}
+.step span{font-size:13px;color:var(--muted)}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ti{position:relative;margin-bottom:34px}
+.ti:before{content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--rose)}
+.ti .when{font-size:13px;color:var(--muted);font-weight:500}
+.ti h3{font-size:18px;font-weight:600;margin:2px 0}
+.ti .org{color:var(--ink-2);font-size:15px}
+.ti ul{margin:10px 0 0 18px;color:var(--ink-2);font-size:15px}
+.ti li{margin-bottom:4px}
+.ti li b{color:var(--ink);font-weight:600}
+
+/* publications */
+.pubs{list-style:none;counter-reset:p}
+.pubs li{counter-increment:p;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.pubs li:before{content:counter(p);position:absolute;left:0;top:16px;font-family:var(--serif);font-size:22px;color:var(--rose);line-height:1}
+.pubs .t{display:block;color:var(--ink);font-weight:600;font-size:16px;margin-bottom:3px}
+.pubs .me{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
+.pubs .j{font-style:italic;color:var(--ink)}
+.pubs .prep{font-size:12px;background:#fff6e5;color:#8a6420;border-radius:999px;padding:2px 9px;margin-left:6px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* patents */
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:13px 10px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600;padding-left:0}
+td:nth-child(2){white-space:nowrap;color:var(--muted);font-size:13.5px}
+td:last-child{color:var(--ink-2)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e9f3f3;color:#2d6a6e;letter-spacing:.04em}
+.badge.p{background:#fff6e5;color:#8a6420}
+
+/* grid cards */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.card ul{list-style:none;font-size:15px;color:var(--ink-2)}
+.card li{padding:6px 0;border-top:1px solid var(--line)}
+.card li:first-child{border-top:0}
+.card li b{display:block;color:var(--ink);font-weight:600}
+.card li small{color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+
+/* contact */
+.contact{background:var(--night);color:#ecebf0;border:0}
+.contact .sh h2{color:#f1b9cc}
+.contact .sh p{color:#b7b5c0}
+footer{background:var(--night);color:#7a7885;font-size:13px;padding:24px 0;border-top:1px solid #2a2731}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(18,16,22,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:92vh;max-width:96vw;border-radius:8px;background:#fff}
+
+@media (max-width:860px){
+  .proj,.proj.flip{grid-template-columns:1fr;gap:22px}
+  .proj.flip .txt{order:0}
+  .pillars,.cols,.two{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+  nav .brand{display:none}
+  td:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Seungki Lee</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Research Portfolio · 2018 – 2026</div>
+  <h1>Where Plasmonic Nanoparticles, Light &amp; Chemical Space Meet</h1>
+  <div class="role">Nanobiomaterials Scientist · Chemical Space Explorer</div>
+  <div class="who">
+    <div class="mono">SL</div>
+    <div>
+      <h2>Seungki Lee, Ph.D.</h2>
+      <p>Postdoctoral Researcher, Korea University · Sejong Science Fellowship PI (NRF Korea)</p>
+      <p>Life science Ph.D. with a physics background · Seoul, Republic of Korea</p>
+      <div class="links">
+        <a href="mailto:claude8168@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=QO8X1hYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0000-0003-1733-5141" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/yalmju" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="sh"><div class="eyebrow">About</div><h2>Find the molecules, build the sensor, learn from the signal</h2></div>
+  <p class="lead">I work where <b>plasmonic nanoparticles, optical molecular sensing and AI-guided chemical space exploration</b> meet. I design functional nanomaterials for biological and environmental interfaces, and pair them with simulation and AI-based spectral unmixing to predict interfacial phenomena and reconstruct composition from complex real-world samples. Every prediction is checked against experiment, from lab-scale sensing to preclinical studies.</p>
+  <div class="stats">
+    <div class="stat"><b>21</b><span>peer-reviewed papers</span></div>
+    <div class="stat"><b>8</b><span>patents · 7 granted KR, 1 US pending</span></div>
+    <div class="stat"><b>217,920+</b><span>chemical entries mined</span></div>
+    <div class="stat"><b>2</b><span>desktop analysis apps (UNMIXR, PLASTIQ)</span></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Approach</div><h2>Three steps, one loop</h2></div>
+  <div class="pillars">
+    <div class="pillar"><div class="ic" style="background:#c4507a"><img src="assets/img/icon-find.png" alt=""></div><div class="k">01 · Find the molecules</div><h3>Choose what to detect</h3><p>Screened more than 200,000 molecules and mapped 532 disease-related odorants to pick sensing targets.</p></div>
+    <div class="pillar"><div class="ic" style="background:#3f8f94"><img src="assets/img/icon-build.png" alt=""></div><div class="k">02 · Build the sensor</div><h3>Design gold nanomaterials</h3><p>Plasmonic particles, hydrogels and inks, with their behavior explained by DFT and FDTD simulation.</p></div>
+    <div class="pillar"><div class="ic" style="background:#b48a3c"><img src="assets/img/icon-learn.png" alt=""></div><div class="k">03 · Learn from the signal</div><h3>Turn maps into predictions</h3><p>Machine learning that converts spectral maps into composition and concentration, validated on held-out data.</p></div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Research</div><h2>Selected projects</h2><p>Click any figure to enlarge.</p></div>
+
+  <article class="proj">
+    <div class="txt">
+      <div class="tag">01 · Define the target <span>· Sejong Science Fellowship PI</span></div>
+      <h3>Mapping odor chemical space &amp; making odor patterns visible</h3>
+      <dl>
+        <dt>Problem</dt><dd>Odor has no shared map, and molecular structure is a poor proxy for smell.</dd>
+        <dt>Approach</dt><dd>Mined 217,920+ HMDB/TGSC entries and placed 532 odorants in a learned odor-perception space (OpenPOM GNN).</dd>
+        <dt>Sensor</dt><dd>A porous gold-nanostructure array whose reporter molecules react with volatiles to give each odorant an optical fingerprint.</dd>
+      </dl>
+      <div class="tools"><span class="chip">µTAS 2026 Featured Poster</span><span class="chip t">OpenPOM GNN</span><span class="chip t">t-SNE</span><span class="chip t">Multi-receptor SERS</span></div>
+    </div>
+    <figure><img src="assets/img/odor-map.jpg" alt="Odor chemical space map and SERS sensor-array fingerprints" loading="lazy"><figcaption>532 odorants in GNN odor space (top); array fingerprints for seven volatiles (bottom).</figcaption></figure>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <div class="tag">02 · Explain the mechanism <span>· Postdoctoral research</span></div>
+      <h3>Why thiram dominates: MLIP → DFT → solvation</h3>
+      <dl>
+        <dt>Problem</dt><dd>In pesticide mixtures on a gold–cellulose nanofiber ink, thiram (THI) takes over the SERS signal.</dd>
+        <dt>Workflow</dt><dd>Fast MLIP screening, then DFT and implicit solvation. The MLIP overbinds TBZ by up to 2 eV, so conclusions rest on DFT.</dd>
+        <dt>Finding</dt><dd>Only THI displaces the CNF layer, binding Au through four Au–S bonds in every condition tested.</dd>
+      </dl>
+      <div class="tools"><span class="chip">Manuscript in preparation</span><span class="chip t">MACE-MP-0+D3</span><span class="chip t">Quantum ESPRESSO</span><span class="chip t">GFN2-xTB</span></div>
+    </div>
+    <figure><img src="assets/img/thiram-dft.jpg" alt="Gold-cellulose nanofiber ink, FDTD field map and DFT adsorption energies" loading="lazy"><figcaption>Au–CNF ink and FDTD near-field map (top); aqueous adsorption energies on Au(111) (bottom).</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div class="txt">
+      <div class="tag">03 · Read the mixture <span>· Postdoctoral research</span></div>
+      <h3>Reading three-pesticide mixtures from one SERS map</h3>
+      <dl>
+        <dt>Problem</dt><dd>Competitive adsorption breaks single-band reading of mixtures.</dd>
+        <dt>Pipeline</dt><dd>Raw map → saturation repair &amp; baseline → NNLS gate for analyte pixels → two-stage PLS (composition, then concentration).</dd>
+        <dt>Result</dt><dd>Composition error cut from 29.1 to 12.3 %p on 64 held-out conditions; thiram read on tomato peel at 0.2 µM.</dd>
+      </dl>
+      <div class="tools"><span class="chip">Desktop app: UNMIXR (PyQt6)</span><span class="chip t">PLS</span><span class="chip t">NNLS</span></div>
+    </div>
+    <figure><img src="assets/img/sers-unmixing.jpg" alt="Spectral unmixing versus two-stage PLS on an equimolar SERS pattern" loading="lazy"><figcaption>Equimolar pattern: classic unmixing reads 100 % THI; two-stage PLS recovers all three.</figcaption></figure>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <div class="tag">04 · Make the analysis visible <span>· Postdoctoral research</span></div>
+      <h3>Plasmonic nanotraps &amp; PLASTIQ for microplastics</h3>
+      <dl>
+        <dt>Constraint</dt><dd>Sub-micron plastics in food are hard to see and slow to count.</dd>
+        <dt>Design</dt><dd>Solution-processed 3D gold nanotraps with hotspots tuned by FDTD to capture particles.</dd>
+        <dt>Software</dt><dd>PLASTIQ, co-developed with Korea's MFDS, reads raw Raman maps from three vendors and classifies, counts and quantifies polymers — a full map in 13.8 s.</dd>
+      </dl>
+      <div class="tools"><span class="chip">MFDS presentation 2026</span><span class="chip t">Lumerical FDTD</span><span class="chip t">scikit-learn</span><span class="chip t">CustomTkinter</span></div>
+    </div>
+    <figure><img src="assets/img/nanotraps-plastiq.jpg" alt="Nanotrap capture schematic, SEM images and PLASTIQ software workflow" loading="lazy"><figcaption>Nanotrap capture and SEM (top); PLASTIQ analysis workflow (bottom).</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div class="txt">
+      <div class="tag">05 · Deliver the cargo <span>· University of Seoul</span></div>
+      <h3>Polymer &amp; polymer–gold hybrid nanocarriers</h3>
+      <dl>
+        <dt>Enzyme</dt><dd>Water-phase hyaluronic acid nanogels (~250 nm) released by hyaluronidase.</dd>
+        <dt>Light</dt><dd>One-pot Au–PNIPAM hybrid nanogels for light-triggered release and endosomal escape (KR patent).</dd>
+        <dt>Protein</dt><dd>Au–collagen particles carrying three growth factors (&gt;57 % loading), released by light (US application).</dd>
+      </dl>
+      <div class="tools"><span class="chip">J. Nanobiotechnol. 2023</span><span class="chip">ACS Mater. Lett. 2024</span><span class="chip">ACS Appl. Polym. Mater. 2020</span></div>
+    </div>
+    <figure><img src="assets/img/nanocarriers.jpg" alt="HA nanogels, plasmonic hybrid nanogels and photothermal protein carrier" loading="lazy"><figcaption>HA nanogels · plasmonic hybrid nanogels · Au–collagen protein carrier.</figcaption></figure>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <div class="tag">06 · Sense with light <span>· University of Seoul</span></div>
+      <h3>Sensing strategies built on plasmonic optics</h3>
+      <dl>
+        <dt>Coupling</dt><dd>Sugar nanoprobes: Cu²⁺ pulls the gold assembly apart and shifts the plasmon band, reading below the EPA limit (20 µM).</dd>
+        <dt>Convection</dt><dd>Heated gold nanorods draw molecules, plastics and microbes into the laser spot for up to 10⁵× Raman gain.</dd>
+      </dl>
+      <div class="tools"><span class="chip">Anal. Chem. 2022</span><span class="chip">Small 2022</span><span class="chip">KR 10-2622202</span></div>
+    </div>
+    <figure><img src="assets/img/plasmonic-sensing.jpg" alt="Plasmonic sugar nanoprobes and photothermal convective assembly" loading="lazy"><figcaption>Copper-ion nanoprobes (left); light-driven colloidal assembly for SERS (right).</figcaption></figure>
+  </article>
+
+  <article class="proj">
+    <div class="txt">
+      <div class="tag">07 · Image the probe <span>· Kyungpook National University</span></div>
+      <h3>Molecular imaging with SPECT/CT, PET &amp; optoacoustics</h3>
+      <dl>
+        <dt>Nuclear</dt><dd>[¹¹¹In]In-cyclam SPECT/CT in arthritis models; [¹²⁴I]HIB-ester microPET in CT26 tumors over 24 h.</dd>
+        <dt>Optoacoustic</dt><dd>Rebuilt 3,748 MSOT images in Python from raw detector data; ICG doubled tumor signal within 30 min.</dd>
+        <dt>Unmixing</dt><dd>Nine-wavelength unmixing mapped oxy-/deoxyhemoglobin and tracked sO₂ from 31 to 52 % over 40 min.</dd>
+      </dl>
+      <div class="tools"><span class="chip">M.S. research</span><span class="chip t">SPECT/CT</span><span class="chip t">PET</span><span class="chip t">MSOT</span></div>
+    </div>
+    <figure><img src="assets/img/molecular-imaging.jpg" alt="SPECT/CT and PET time series, MSOT images before and after ICG and Cu-ATSM" loading="lazy"><figcaption>SPECT/CT and PET over 24 h · MSOT with ICG · blood-oxygen unmixing.</figcaption></figure>
+  </article>
+</div></section>
+
+<section id="experience" class="alt"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Experience</div><h2>Research &amp; industry</h2></div>
+  <div class="tl">
+    <div class="ti">
+      <div class="when">2024.09 – Present</div>
+      <h3>Senior / Postdoctoral Researcher &amp; Sejong Fellowship PI</h3>
+      <div class="org">Korea University (transferred from KIMS with advisor)</div>
+      <ul>
+        <li><b>Digital olfaction sensor array</b> — porous gold-nanostructure array giving optical fingerprints of volatile odorants.</li>
+        <li><b>Odor chemical space mapping</b> — 532 disease-associated volatiles selected from &gt;200,000 HMDB entries, mapped with a GNN.</li>
+        <li><b>Paintable plasmonic ink</b> — gold–cellulose nanofiber ink for coating and writing on rough, irregular surfaces.</li>
+        <li><b>MLIP &amp; DFT adsorption pipeline</b>, <b>UNMIXR</b> mixture-quantification app, <b>3D microplastic nanotraps</b> and <b>PLASTIQ</b> (with MFDS).</li>
+      </ul>
+    </div>
+    <div class="ti">
+      <div class="when">2023.07 – 2023.12</div>
+      <h3>Project Manager</h3>
+      <div class="org">Molim, Inc. · Bundang Seoul National University Hospital</div>
+      <ul>
+        <li><b>Preclinical study management</b> — milestones, success criteria, protocols, CRO scheduling and reporting for drug candidates.</li>
+        <li><b>Radioisotope ADME &amp; imaging design</b> — PET and histology protocols for biodistribution, clearance and PK.</li>
+      </ul>
+      <div class="steps" style="margin-top:14px">
+        <div class="step"><b>01</b><strong>Target spec</strong><span>Acceptance criteria, dosing, sampling</span></div>
+        <div class="step"><b>02</b><strong>CRO coordination</strong><span>Execution, timelines, QA</span></div>
+        <div class="step"><b>03</b><strong>Biodistribution / PK</strong><span>Tissue distribution, clearance</span></div>
+        <div class="step"><b>04</b><strong>Go / No-Go</strong><span>Next-stage plans</span></div>
+      </div>
+    </div>
+    <div class="ti">
+      <div class="when">2022.03 – 2023.07</div>
+      <h3>BK21 Postdoctoral Researcher</h3>
+      <div class="org">University of Seoul</div>
+      <ul>
+        <li><b>Light-responsive hybrid nanogels</b> — one-pot gold-embedded nanogels for photothermal release (KR patent).</li>
+        <li><b>Optothermal colloidal assembly</b> — laser-induced convection to concentrate molecules, nanoplastics and microbes.</li>
+        <li><b>Collagen growth-factor carriers</b> — industry–academia project for 3D spheroids (US application).</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="publications"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Publications</div><h2>Selected papers</h2><p>6 of 21 peer-reviewed papers, plus 2 manuscripts in preparation. Full list on <a href="https://scholar.google.com/citations?user=QO8X1hYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p></div>
+  <ol class="pubs">
+    <li><span class="t">AI-Enhanced Surface-Enhanced Raman Scattering for Accurate and Sensitive Biomedical Sensing</span><span class="me">S. Lee</span>¹, R. Park¹, H. S. Jung* · <span class="j">Advanced Intelligent Discovery</span> 2, e202500030 (2026)</li>
+    <li><span class="t">Advancing Biosensing and Bioimaging with Quantum Technologies: From Fundamental Science to Medical Applications</span>H. Yun¹, <span class="me">S. Lee</span>¹, H. Kim¹, S. Jeong, E. Lee, H. S. Jung*, J. Rho* · <span class="j">Applied Physics Reviews</span> 12, 031327 (2025)</li>
+    <li><span class="t">Spatiotemporally Controlled Drug Delivery via Photothermally Driven Conformational Change of Self-Integrated Plasmonic Hybrid Nanogels</span><span class="me">S. Lee</span>, S. Kim, D. Kim, J. You, J. S. Kim, H. Kim, J. Park, J. Song, I. Choi* · <span class="j">Journal of Nanobiotechnology</span> 21, 191 (2023)</li>
+    <li><span class="t">Optical Detection of Copper Ions via Structural Dissociation of Plasmonic Sugar Nanoprobes</span>J. You¹, <span class="me">S. Lee</span>¹, H. J. Tark, M. J. Nang, J. H. Oh, I. Choi* · <span class="j">Analytical Chemistry</span> 94(14), 5521–5529 (2022)</li>
+    <li><span class="t">Colloidal Multiscale Assembly via Photothermally-Driven Convective Flow for Sensitive In-Solution Plasmonic Detection</span>J. Park¹, <span class="me">S. Lee</span>¹, H. Lee¹, D. Kim, T. Kang, I. Choi* · <span class="j">Small</span> 18(24), 2201075 (2022)</li>
+    <li><span class="t">Sensitive and Homogenous SERS Detection Using Heterometallic Interfaces on Metal-Organic Framework-Derived Structure</span>J. Y. Lee¹, <span class="me">S. Lee</span>¹, D. Shin¹, J. T. Park, I. Choi* · <span class="j">Advanced Materials Interfaces</span> 9(7), 2102122 (2022)</li>
+    <li><span class="t">Directly Paintable Plasmonic Nanocellulose Ink for Quantitative Multi-Component SERS Mapping Beyond Competitive Adsorption</span><span class="me">S. Lee</span>, H. S. Jung*<span class="prep">In preparation</span></li>
+    <li><span class="t">Coupling 3D Plasmonic Nanotraps with the PLASTIQ Algorithm for Digital Classification and Counting of Nanoplastics</span><span class="me">S. Lee</span>, H. S. Jung*<span class="prep">In preparation</span></li>
+  </ol>
+  <p class="note">¹ Equal contribution · * Corresponding author</p>
+</div></section>
+
+<section id="patents" class="alt"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Intellectual property</div><h2>Patents</h2><p>7 granted Korean patents and 1 pending US application.</p></div>
+  <table>
+    <tr><td>KR 10-2840253</td><td>2025.07</td><td><span class="badge">Granted</span> Kit for detection of ROS using plasmonic nanoparticles covered with graphene</td></tr>
+    <tr><td>US application</td><td>2025.04</td><td><span class="badge p">Pending</span> Plasmonic metal–collagen hybrid nanoparticles for protein delivery and method of preparation</td></tr>
+    <tr><td>KR 10-2727142</td><td>2024.11</td><td><span class="badge">Granted</span> Hyaluronic acid hydrogel for stabilizing bioactive substances</td></tr>
+    <tr><td>KR 10-2700751</td><td>2024.08</td><td><span class="badge">Granted</span> Hyaluronic acid-coated mesoporous silica nanoparticles and drug delivery carrier</td></tr>
+    <tr><td>KR 10-2622202</td><td>2024.01</td><td><span class="badge">Granted</span> Plasmonic sugar nanoprobes and their application to optical detection of copper ions</td></tr>
+    <tr><td>KR 10-2451431</td><td>2022.09</td><td><span class="badge">Granted</span> Single plasmonic metal nanoparticle sensor for intra- and extracellular biomarkers</td></tr>
+    <tr><td>KR 10-2221924</td><td>2021.02</td><td><span class="badge">Granted</span> One-pot synthesis of hybrid gel particles with embedded plasmonic nanoparticles for photothermal drug delivery</td></tr>
+    <tr><td>KR 10-2124092</td><td>2020.06</td><td><span class="badge">Granted</span> Multifunctional 3D TiO₂ hybrid sponges for selective adsorption, detection and photocatalytic decomposition of VOCs</td></tr>
+  </table>
+</div></section>
+
+<section id="background"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Background</div><h2>Education, honors &amp; skills</h2></div>
+  <div class="cols">
+    <div class="card"><h3>Education</h3><ul>
+      <li><b>Ph.D. in Life Science</b>University of Seoul<br><small>2017.03 – 2022.02</small></li>
+      <li><b>M.S. in Molecular Medicine</b>Kyungpook National University<br><small>2014.09 – 2017.02</small></li>
+      <li><b>B.S. in Physics</b>Konkuk University<br><small>2012.03 – 2014.02</small></li>
+    </ul></div>
+    <div class="card"><h3>Grants &amp; honors</h3><ul>
+      <li><b>Sejong Science Fellowship (PI)</b><small>NRF Korea · 2025.03 – Present</small></li>
+      <li><b>Featured Poster Presentation</b><small>µTAS 2026</small></li>
+      <li><b>Best Paper Award</b><small>University of Seoul · 2022, 2019</small></li>
+      <li><b>Best Oral Presentation</b><small>KIChE Spring Meeting · 2021</small></li>
+      <li><b>Best Paper Award</b><small>Nano Korea · 2018</small></li>
+      <li><b>Oral Presentation</b><small>MRS Fall Meeting · 2018</small></li>
+    </ul></div>
+    <div class="card"><h3>Skills</h3><ul>
+      <li><b>Materials</b>Plasmonic nanostructures, MOFs, mesoporous silica, stimuli-responsive hydrogels, printable Au–CNF inks</li>
+      <li><b>Characterization</b>Raman/SERS mapping, SEM, AFM, confocal, XRD, XPS, FTIR, HPLC, preclinical PK, PET-CT</li>
+      <li><b>Modeling &amp; ML</b>MACE MLIP, DFT, xTB, Lumerical FDTD, GNN, PLS/NNLS, Python, PyTorch, scikit-learn</li>
+    </ul></div>
+  </div>
+  <div class="two" style="margin-top:44px">
+    <div>
+      <div class="eyebrow">International presentations</div>
+      <h3 style="font-family:var(--serif);font-weight:500;font-size:24px;margin:8px 0 12px">µTAS 2026 &amp; MRS Fall 2018</h3>
+      <p style="color:var(--ink-2);font-size:15px"><b>µTAS 2026 · Featured Poster (T032.b)</b><br>Chemically Interpretable Optical Nose with Multi-Receptor Plasmonic Arrays for Disease-Relevant Odorant Fingerprinting</p>
+      <p style="color:var(--ink-2);font-size:15px;margin-top:12px"><b>MRS Fall 2018 · Oral (BM04.05.03)</b><br>Hybrid Nanogels with Self-Integrated Plasmonic Nanoparticles for Light-Induced Molecular Delivery</p>
+    </div>
+    <figure><img src="assets/img/presentations.jpg" alt="Title slides from µTAS 2026 and MRS Fall 2018 presentations" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="sh"><div class="eyebrow">Contact</div><h2>Let's talk</h2><p>Open to collaborations on plasmonic sensing, chemical-space-guided materials discovery and AI-assisted spectral analysis.</p></div>
+  <div class="links">
+    <a href="mailto:claude8168@gmail.com">claude8168@gmail.com</a>
+    <a href="https://scholar.google.com/citations?user=QO8X1hYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://orcid.org/0000-0003-1733-5141" target="_blank" rel="noopener">ORCID 0000-0003-1733-5141</a>
+    <a href="https://github.com/yalmju" target="_blank" rel="noopener">github.com/yalmju</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Seungki Lee · Seoul, Republic of Korea</div></footer>
+
+<div id="lb" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(f){
+    f.parentElement.addEventListener('click',function(){im.src=f.src;im.alt=f.alt;lb.classList.add('on');});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+})();
+</script>
+</body>
+</html>
